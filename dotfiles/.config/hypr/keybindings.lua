@@ -31,6 +31,19 @@ hl.bind(HYPER .. " + Up", function()
 	hl.dispatch(hl.dsp.window.fullscreen_state({internal = next_state, client = next_state, window = win}))
 end, {description = "[Window Management] cycle fullscreen"})
 
+-- Recover the ultrawide when it comes back black after sleep/redock.
+-- aquamarine leaves the old CRTC lit after the dock drops (hyprwm/aquamarine#386,
+-- #508), so the replugged monitor wakes, gets nothing, and sleeps again. DPMS
+-- off/on does not clear that; fully disabling the output and letting a reload
+-- re-apply the rule from displays.lua does. Saves a reboot.
+hl.bind(HYPER .. " + M", function()
+	local ok, utils = pcall(require, "utils")
+	if ok and hl.get_monitor(utils.ultrawide) then
+		hl.monitor({output = utils.ultrawide, disabled = true})
+	end
+	hl.exec_cmd("sleep 2 && hyprctl reload")
+end, {description = "[Display] reset ultrawide"})
+
 -- MOD + L is taken over by vim focus below, so the lock moves off it.
 rebind(MOD .. " + SHIFT + CTRL + L", hl.dsp.exec_cmd(hyde.sh.session.lock()), {
 	description = "[Window Management] lock session"

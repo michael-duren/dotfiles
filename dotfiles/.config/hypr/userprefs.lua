@@ -11,6 +11,12 @@ hl.config({
 		touchpad = {
 			natural_scroll = false
 		}
+	},
+	-- Software cursor. AQ_NO_ATOMIC=1 (uwsm env-hyprland.d/10-aq-no-atomic.sh,
+	-- the aquamarine dock workaround) drives KMS through the legacy API, where
+	-- hardware cursor planes flicker constantly. Drop this when that goes.
+	cursor = {
+		no_hardware_cursors = true
 	}
 })
 

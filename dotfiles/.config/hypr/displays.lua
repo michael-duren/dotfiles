@@ -31,16 +31,19 @@ hl.monitor({
 --
 -- Positioned explicitly rather than with `auto-right`: the auto-* placements
 -- depend on which output Hyprland enumerates first, and if the ultrawide came
--- up before eDP-1 it would take 0x0 and the two would overlap. 2560 is the
--- laptop panel's width at scale 1.
+-- up before eDP-1 it would take 0x0 and the two would overlap.
+--
+-- Positions are in logical (post-scale) pixels: the laptop's 2560 px panel at
+-- scale 1.33 is 2560 / 1.333 = 1920 logical px wide, so the ultrawide starts
+-- at x=1920. Using 2560 left a 640 px dead gap the cursor could fall into.
 --
 -- NOTE: Pinned at 60 Hz. The panel supports 99.98 Hz natively, but our
 -- current cable/dock can't sustain that bandwidth (caused display flicker).
 -- Try @99.98 again only with a known-good DP 1.2+ cable directly attached.
 hl.monitor({
 	output = utils.ultrawide,
-	mode = "preferred",
-	position = "2560x0",
+	mode = "3440x1440@59.97",
+	position = "1920x0",
 	scale = 1,
 })
 
