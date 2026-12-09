@@ -39,3 +39,4 @@ alias t='trash'
 alias vless='nvim -R'
 alias kctx='kubectx'
 alias vim='nvim'
+. "$HOME/.cargo/env"

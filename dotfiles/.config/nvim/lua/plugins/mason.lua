@@ -39,6 +39,7 @@ return {
 					"terraformls",
 					"basedpyright",
 					"ruff",
+					"rust_analyzer",
 				},
 			},
 		},
@@ -72,6 +73,7 @@ return {
 				"terraform-ls",
 				"basedpyright",
 				"ruff",
+				"rust-analyzer",
 				-- dap
 				"netcoredbg",
 				"bash-debug-adapter",

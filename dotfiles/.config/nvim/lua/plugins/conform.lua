@@ -33,6 +33,7 @@ return {
 			go = { "goimports", "gofmt" },
 			templ = { "templ" },
 			lua = { "stylua" },
+			rust = { "rustfmt" },
 			cmake = { "cmake_format" },
 
 			-- Terraform / OpenTofu (tofu fmt, since terraform isn't installed)

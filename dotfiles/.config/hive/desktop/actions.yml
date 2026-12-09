@@ -81,6 +81,60 @@ actions:
 
       Then implement the change, add or update tests, and run the project's tests
       and linters before summarizing what you did.
+  # No repo_template/workspace on purpose: running it asks which repository
+  # (or agent workspace) to use and what to name the session.
+  - id: start-from-jira
+    label: Start session from Jira
+    type: launch-session
+    show_in_detail: true
+    applies_to: [Ticket]
+    inputs:
+      - name: extra
+        label: Extra instructions
+        type: multiline
+        placeholder: optional — anything to add to the ticket context
+    prompt_template: |
+      Work on Jira ticket {{ .Key }}: {{ .Payload.url }}
+
+      {{ untrustedNotice }}
+
+      {{ untrustedStart "source" "jira" }}
+      {{ .Payload.title }}
+
+      {{ .Payload.body }}
+      {{ untrustedEnd }}
+      {{ if .Inputs.extra }}
+      Additional instructions from me:
+      {{ .Inputs.extra }}
+      {{ end }}
+      Before writing any code:
+      - Restate the problem and list your assumptions and open questions.
+      - Explore the relevant code in this repository and outline a short plan.
+      - Wait for my confirmation on anything ambiguous.
+
+      Then implement, add or update tests, and run the project's tests and
+      linters before summarizing what you did.
+  - id: open-in-jira
+    label: Open in Jira
+    type: shell
+    show_in_detail: true
+    applies_to: [Ticket]
+    command_template: 'open {{ .Payload.url | shq }}'
+  # Opens neovim in a new tmux window of the session (the "tab" in terminal
+  # mode). The path is relative to the session's checkout; "." opens the root.
+  - id: open-in-nvim
+    label: Open in Neovim
+    type: shell
+    targets: [session, statusbar]
+    icon: terminal
+    timeout: "10s"
+    inputs:
+      - name: path
+        label: File or directory
+        type: text
+        default: "."
+        placeholder: src/main.go, or . for the repo root
+    command_template: 'tmux new-window -t {{ printf "%s:" .Session.Slug | shq }} -c {{ .Session.Path | shq }} -n nvim {{ printf "nvim -- %s" (.Inputs.path | shq) | shq }}'
   # clipboard renders a template over the item and puts the result on the
   # clipboard — a ready-to-paste command, with no shell and no pbcopy. It is a
   # detail-pane affordance only, and re-copying the same item never prompts.

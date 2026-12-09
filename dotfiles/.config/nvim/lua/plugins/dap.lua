@@ -49,6 +49,7 @@ return {
 			require("dap.cs")(dap)
 			require("dap.bash")(dap)
 			require("dap.c")(dap)
+			require("dap.rust")(dap)
 			require("dap.go")(dap)
 
 			-- Resolve symlinks in DAP launch configs.

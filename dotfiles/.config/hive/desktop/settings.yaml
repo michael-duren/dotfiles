@@ -4,11 +4,11 @@ polling:
 updates:
     enabled: true
 notifications:
-    enabled: true
+    enabled: false
     delivery: auto
-    sound: true
+    sound: false
 appearance:
-    theme: one-dark
+    theme: tokyo-night
     terminal_scale: 108
     terminal_show_windows: true
     terminal_show_status_bar: true
@@ -23,6 +23,8 @@ telemetry:
     enabled: false
 hive_cli:
     install_command: true
+editor:
+    command: /Users/Z00HCXG/.config/hive/desktop/scripts/open-nvim.sh
 agent_workspaces:
     session_end_delay: 10s
 onboarding:

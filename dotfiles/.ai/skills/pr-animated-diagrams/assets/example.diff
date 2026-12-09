@@ -1,0 +1,29 @@
+diff --git a/example/api.py b/example/api.py
+index 1111111..2222222 100644
+--- a/example/api.py
++++ b/example/api.py
+@@ -1,7 +1,7 @@
+ from web import router, json_response
+-from service import save_item
++from service import update_item_record
+ 
+ @router.patch('/items/{item_id}')
+ def update_item(item_id, payload):
+-    item = save_item(item_id, payload)
+-    return json_response(item)
++    updated = update_item_record(item_id, payload)
++    return json_response(updated)
+diff --git a/example/service.py b/example/service.py
+index 1111111..2222222 100644
+--- a/example/service.py
++++ b/example/service.py
+@@ -1,5 +1,8 @@
+-def save_item(item_id, payload):
++def update_item_record(item_id, payload):
++    validate_item(payload)
+     item = db.items.get(item_id)
+     item.apply(payload)
+     db.items.save(item)
++    db.commit()
++    cache.delete(f'item:{item_id}')
+     return item

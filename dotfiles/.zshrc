@@ -1,7 +1,7 @@
 # Local secrets
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 eval "$(starship init zsh)"
-export PATH="$HOME/.local/bin:/Users/$USER/Library/Python/3.9/bin:$PATH"
+export PATH="$HOME/.local/bin:/Users/$USER/Library/Python/3.9/bin:$HOME/.cargo/bin:$PATH"
 
 export ZSH="$HOME/.oh-my-zsh"
 

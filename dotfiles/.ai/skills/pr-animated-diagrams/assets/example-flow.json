@@ -1,0 +1,101 @@
+{
+  "title": "Item updates clear cached data",
+  "subtitle": "Example only \u2014 illustrative code flow",
+  "nodes": [
+    {
+      "id": "request",
+      "label": "Update API",
+      "detail": "PATCH /items/:id",
+      "kind": "input",
+      "source": "example/api.py:4-7",
+      "certainty": "observed"
+    },
+    {
+      "id": "service",
+      "label": "Item service",
+      "detail": "validate + update",
+      "kind": "process",
+      "source": "example/service.py:1-8",
+      "certainty": "observed"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "detail": "commit change",
+      "kind": "store",
+      "source": "example/service.py:5-6",
+      "certainty": "observed"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "detail": "evict stale key",
+      "kind": "effect",
+      "source": "example/service.py:7",
+      "certainty": "observed"
+    },
+    {
+      "id": "result",
+      "label": "Response",
+      "detail": "updated item",
+      "kind": "output",
+      "source": "example/api.py:6-7",
+      "certainty": "inferred"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "service",
+      "label": "delegate",
+      "certainty": "observed"
+    },
+    {
+      "from": "service",
+      "to": "db",
+      "label": "save",
+      "certainty": "observed"
+    },
+    {
+      "from": "db",
+      "to": "cache",
+      "label": "after commit",
+      "certainty": "observed"
+    },
+    {
+      "from": "cache",
+      "to": "result",
+      "label": "return",
+      "certainty": "inferred"
+    }
+  ],
+  "steps": [
+    {
+      "node": "request",
+      "caption": "An update arrives at the item API"
+    },
+    {
+      "node": "service",
+      "edge": 0,
+      "caption": "The handler delegates validation and the update"
+    },
+    {
+      "node": "db",
+      "edge": 1,
+      "caption": "The service commits the database change"
+    },
+    {
+      "node": "cache",
+      "edge": 2,
+      "caption": "Once saved, the stale cache entry is evicted"
+    },
+    {
+      "node": "result",
+      "edge": 3,
+      "caption": "The caller receives the updated item"
+    }
+  ],
+  "limitations": [
+    "Illustrative example only; does not reflect a real submitted PR."
+  ]
+}

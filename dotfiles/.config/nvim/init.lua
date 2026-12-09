@@ -2,7 +2,8 @@ vim.g.mapleader = " "
 
 local mise_go = vim.fn.expand("~/.local/share/mise/installs/go/latest/bin")
 local mise_shims = vim.fn.expand("~/.local/share/mise/shims")
-vim.env.PATH = mise_go .. ":" .. mise_shims .. ":" .. vim.env.PATH
+local cargo_bin = vim.fn.expand("~/.cargo/bin")
+vim.env.PATH = mise_go .. ":" .. mise_shims .. ":" .. cargo_bin .. ":" .. vim.env.PATH
 vim.env.GOBIN = nil
 
 -- Lazy Config
