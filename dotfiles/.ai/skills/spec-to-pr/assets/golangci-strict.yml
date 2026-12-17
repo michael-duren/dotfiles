@@ -1,0 +1,156 @@
+# Strict gate for new and changed lines. Run it with --new-from-merge-base
+# so it only reports issues on the branch's diff. Repo-specific overrides
+# belong in a .golangci.strict.yml at the repo root, which replaces this file.
+version: "2"
+
+run:
+  tests: true
+  # The config lives outside the repo, so exclusion paths must resolve from
+  # the git root and not from this file's directory.
+  relative-path-mode: gitroot
+
+linters:
+  default: none
+  enable:
+    # correctness
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - contextcheck
+    - copyloopvar
+    - durationcheck
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - makezero
+    - musttag
+    - nilerr
+    - nilnesserr
+    - noctx
+    - reassign
+    - rowserrcheck
+    - sqlclosecheck
+    - wastedassign
+    # security
+    - gosec
+    # error handling
+    - err113
+    - errname
+    - wrapcheck
+    # style and idioms
+    - canonicalheader
+    - dupword
+    - gocheckcompilerdirectives
+    - gochecknoglobals
+    - gochecknoinits
+    - godot
+    - goprintffuncname
+    - iface
+    - intrange
+    - misspell
+    - mirror
+    - nakedret
+    - nolintlint
+    - nonamedreturns
+    - perfsprint
+    - predeclared
+    - revive
+    - sloglint
+    - tagliatelle
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - usetesting
+    - whitespace
+    # complexity
+    - cyclop
+    - funlen
+    - gocognit
+    - nestif
+    # duplication and constants
+    - dupl
+    - goconst
+    - gocritic
+    - prealloc
+    # tests
+    - paralleltest
+    - testifylint
+    - thelper
+    - tparallel
+  settings:
+    cyclop:
+      max-complexity: 10
+    funlen:
+      lines: 60
+      statements: 40
+    gocognit:
+      min-complexity: 15
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+    godot:
+      exclude:
+        - "^\\s*@"
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: add-constant
+          disabled: true
+        - name: line-length-limit
+          arguments: [140]
+        - name: cognitive-complexity
+          disabled: true
+        - name: cyclomatic
+          disabled: true
+        - name: function-length
+          disabled: true
+        - name: max-public-structs
+          disabled: true
+        - name: unused-receiver
+          disabled: true
+    sloglint:
+      no-mixed-args: true
+      attr-only: true
+      context: scope
+    tagliatelle:
+      case:
+        rules:
+          json: camel
+          mapstructure: upperSnake
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - dupl
+          - err113
+          - funlen
+          - gochecknoglobals
+          - goconst
+          - wrapcheck
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/target-corp
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
