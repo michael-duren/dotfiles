@@ -18,9 +18,11 @@ Do all of the following:
 2. Read every file in the docs folder. Each rule there applies to the diff.
 3. Run the repo's own lint: `golangci-lint run ./...`. Every issue is a finding.
 4. Run the strict gate on the diff: `golangci-lint run --config <strict-config-path> --new-from-merge-base=origin/<base> ./...`. Every issue is a finding.
-5. Run the build and the full test suite, with `-race` for Go. Every failure is a finding.
-6. Run `gh pr checks <pr-number>`. Every failed check is a finding. Pending checks are not findings.
-7. Read the changed code in full context, and look for:
+5. Run gopls on every Go file in the diff: `gopls check $(git diff --name-only --diff-filter=d origin/<base>...HEAD -- '*.go')`. Every diagnostic, including info and hint, is a finding.
+6. Run the build and the full test suite, with `-race` for Go. Every failure is a finding.
+7. Run `gh pr checks <pr-number>`. Every failed check is a finding. Pending checks are not findings.
+8. Read the changed code in full context, and look for:
+   - Comments: any added or changed comment longer than one line is a finding. So is a sentinel error documented by one comment on the `var` block instead of one comment per error.
    - Bugs: wrong logic, missed edge cases, swallowed errors, leaks, races.
    - Security: injection, secrets in logs, missing auth checks, unsafe input handling.
    - Tests: new behavior without a test, tests that assert on mocks, flaky timing.
