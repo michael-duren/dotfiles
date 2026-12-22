@@ -17,6 +17,17 @@ hl.config({
 	-- hardware cursor planes flicker constantly. Drop this when that goes.
 	cursor = {
 		no_hardware_cursors = true
+	},
+	-- Don't tell monitors what kind of content is fullscreen. With this on
+	-- (the default), a fullscreen video sets the DRM "content type" to video,
+	-- and the Samsung ultrawide switches itself to a dimmer movie picture mode.
+	render = {
+		send_content_type = false,
+		-- Don't flip the ultrawide into HDR when a fullscreen app asks for it.
+		-- The dock link runs 8-bit (XRGB8888), and HDR needs 10-bit, so
+		-- Hyprland warns about bit depth and fullscreen video comes out
+		-- washed out. The panel's HDR is weak (~250 nits) anyway.
+		cm_auto_hdr = 0
 	}
 })
 
