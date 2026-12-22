@@ -118,11 +118,6 @@ local keybindings = {
 		opts = { desc = "Quickfix" },
 	},
 	{
-		key = "<leader>R",
-		command = lsp.restart,
-		opts = { desc = "Restart LSP" },
-	},
-	{
 		key = "<leader>ld",
 		command = lsp.toggle,
 		opts = { desc = "Toggle LSP" },
