@@ -18,13 +18,6 @@ local keybindings = {
 		command = ":noau w<CR>",
 		opts = { desc = "Save without triggering autocommands" },
 	},
-	-- {
-	-- 	key = "<leader>w",
-	-- 	command = ":w<CR>",
-	-- 	opts = {
-	-- 		desc = "Write current buffer",
-	-- 	},
-	-- },
 
 	-- Quit Operations
 	{
@@ -79,7 +72,7 @@ local keybindings = {
 	{
 		key = "<leader>li",
 		command = "<cmd>checkhealth vim.lsp<cr>",
-		opts = { desc = "Info" },
+		opts = { desc = "LSP Info" },
 	},
 	{
 		key = "<leader>lI",
@@ -89,7 +82,7 @@ local keybindings = {
 	{
 		key = "<leader>lq",
 		command = "<cmd>lua vim.diagnostic.setloclist()<cr>",
-		opts = { desc = "Quickfix" },
+		opts = { desc = "Diagnostics to location list" },
 	},
 	{
 		key = "<leader>lR",
@@ -115,7 +108,7 @@ local keybindings = {
 		command = function()
 			Snacks.picker.qflist()
 		end,
-		opts = { desc = "Quickfix" },
+		opts = { desc = "Quickfix List" },
 	},
 	{
 		key = "<leader>ld",
@@ -128,21 +121,21 @@ local keybindings = {
 		key = "<leader>kc",
 		command = diagnostics.line_diagnostics,
 		opts = {
-			desc = "go to next error",
+			desc = "Line diagnostics",
 		},
 	},
 	{
 		key = "<leader>kj",
 		command = diagnostics.goto_next,
 		opts = {
-			desc = "go to next error",
+			desc = "Next diagnostic",
 		},
 	},
 	{
 		key = "<leader>kk",
 		command = diagnostics.goto_prev,
 		opts = {
-			desc = "go to previous error",
+			desc = "Prev diagnostic",
 		},
 	},
 	{
@@ -304,7 +297,7 @@ local keybindings = {
 	{
 		key = "<leader>gB",
 		command = "<cmd>Gitsigns blame<CR>",
-		opts = { desc = "Blame line" },
+		opts = { desc = "Blame buffer" },
 	},
 
 	-- Plugins & Tools

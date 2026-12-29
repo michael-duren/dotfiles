@@ -10,21 +10,6 @@ M.is_linux = function()
 	return vim.uv.os_uname().sysname == "Linux"
 end
 
--- Create code action helper
-M.action = setmetatable({}, {
-	__index = function(_, action)
-		return function()
-			vim.lsp.buf.code_action({
-				apply = true,
-				context = {
-					only = { action },
-					diagnostics = {},
-				},
-			})
-		end
-	end,
-})
-
 ---@class KeyMapOptions
 ---@field desc string?
 ---@field noremap boolean?

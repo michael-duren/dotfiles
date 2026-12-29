@@ -48,7 +48,7 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufLeave", "BufReadPost" }, {
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "c",
 	callback = function()
-		vim.keymap.set("n", "<leader>cc", ":!gcc % -o /tmp/a.out && /tmp/a.out<CR>", { buffer = 0 })
+		vim.keymap.set("n", "<leader>cc", ":!gcc % -o /tmp/a.out && /tmp/a.out<CR>", { buffer = 0, desc = "Compile and run C file" })
 	end,
 })
 

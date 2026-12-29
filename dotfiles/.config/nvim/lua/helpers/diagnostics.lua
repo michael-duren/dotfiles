@@ -12,14 +12,6 @@ end
 
 M.goto_next = diagnostic_goto(true)
 M.goto_prev = diagnostic_goto(false)
-M.goto_next_error = diagnostic_goto(true, "ERROR")
-M.goto_prev_error = diagnostic_goto(false, "ERROR")
-M.underline = function()
-	vim.diagnostic.config({ underline = not vim.diagnostic.config().underline })
-end
-M.current_line = function()
-	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
-end
 M.line_diagnostics = function()
 	vim.diagnostic.open_float()
 end

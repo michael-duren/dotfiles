@@ -49,11 +49,8 @@ return {
 				-- "NotifyBackground",
 			},
 		})
-		-- require("transparent").clear_prefix("BufferLine")
 		require("transparent").clear_prefix("NeoTree")
-		-- require("transparent").clear_prefix("Lualine")
 		require("transparent").clear_prefix("Dashboard")
-		-- require("transparent").clear_prefix("Snacks")
 		vim.cmd("TransparentEnable")
 	end,
 	keys = {
