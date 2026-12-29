@@ -39,7 +39,6 @@ return {
 				"gowork",
 				"templ",
 				"css",
-				"c_sharp",
 				"typescript",
 				"javascript",
 				"json",

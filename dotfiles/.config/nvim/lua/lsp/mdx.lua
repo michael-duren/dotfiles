@@ -5,8 +5,7 @@
 --   2. reuse the already-installed `markdown` parser for highlighting,
 --   3. attach marksman (already in mason) for LSP features.
 
--- 1. Filetype detection. Runs at startup (before any file is opened), the same
---    way roslyn.lua registers .razor/.cshtml.
+-- 1. Filetype detection. Runs at startup, before any file is opened.
 vim.filetype.add({
 	extension = {
 		mdx = "mdx",

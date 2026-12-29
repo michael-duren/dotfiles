@@ -19,11 +19,10 @@ return {
 		dependencies = { "mason-org/mason.nvim" },
 		opts = {
 			-- These servers are configured/started by hand (lua/lsp/ and
-			-- plugins/vtsls.lua, plugins/roslyn.lua), so keep mason-lspconfig
+			-- plugins/vtsls.lua), so keep mason-lspconfig
 			-- from enabling them a second time.
 			automatic_enable = {
 				exclude = {
-					"roslyn",
 					"lua_ls",
 					"gopls",
 					"zls",
@@ -76,7 +75,6 @@ return {
 				"ruff",
 				"rust-analyzer",
 				-- dap
-				"netcoredbg",
 				"bash-debug-adapter",
 				"codelldb",
 				"delve",

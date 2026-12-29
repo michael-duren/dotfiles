@@ -4,8 +4,6 @@ return {
 		dependencies = {
 			"nvim-neotest/nvim-nio",
 			"nvim-lua/plenary.nvim",
-			"antoinemadec/FixCursorHold.nvim",
-			"Issafalcon/neotest-dotnet",
 			{
 				"fredrikaverpil/neotest-golang",
 				version = "*",
@@ -29,11 +27,6 @@ return {
 			adapters = {
 				["neotest-golang"] = {
 					runner = "gotestsum",
-				},
-				["neotest-dotnet"] = {
-					dap = {
-						adapter_name = "coreclr",
-					},
 				},
 			},
 		},
@@ -125,7 +118,6 @@ return {
 
 			opts.adapters = {
 				require("neotest-golang")(opts.adapters["neotest-golang"] or {}),
-				require("neotest-dotnet")(opts.adapters["neotest-dotnet"] or {}),
 			}
 
 			require("neotest").setup(opts)

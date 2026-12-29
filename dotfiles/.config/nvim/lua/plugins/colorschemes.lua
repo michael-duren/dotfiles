@@ -1,4 +1,6 @@
 local themes = {
+	-- Disabled themes: remove the enclosing --[==[ ]==] to re-enable.
+	--[==[
 	{
 		"rebelot/kanagawa.nvim",
 		priority = 1000,
@@ -30,6 +32,7 @@ local themes = {
 			})
 		end,
 	},
+	]==]
 	{
 		"ellisonleao/gruvbox.nvim",
 		priority = 1000,
@@ -64,6 +67,8 @@ local themes = {
 			})
 		end,
 	},
+	-- Disabled themes: remove the enclosing --[==[ ]==] to re-enable.
+	--[==[
 	{
 		"catppuccin/nvim",
 		name = "catppuccin",
@@ -307,6 +312,7 @@ local themes = {
 		"fcpg/vim-farout",
 		priority = 1000,
 	},
+	]==]
 }
 
 -- Dynamic lazy loading based on active colorscheme

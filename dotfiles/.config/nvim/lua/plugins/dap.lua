@@ -46,7 +46,6 @@ return {
 			-- Load per-language DAP configurations
 			-- Note: the Go adapter is configured by nvim-dap-go (loaded via opts = {}),
 			-- so there is no dap.go module here.
-			require("dap.cs")(dap)
 			require("dap.bash")(dap)
 			require("dap.c")(dap)
 			require("dap.rust")(dap)
