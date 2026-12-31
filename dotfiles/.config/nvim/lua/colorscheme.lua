@@ -1,1 +1,1 @@
-vim.cmd.colorscheme("metal-slaughter")
+vim.cmd.colorscheme("metal-frostbitten")
