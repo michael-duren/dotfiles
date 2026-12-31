@@ -147,3 +147,4 @@ alias nr="npm run dev"
 alias vm="incus exec cgtest -- bash"
 export KUBECONFIG="$HOME/Code/home-infra/ansible/kubeconfig-homelab"
 alias hv='tmux new-session -As hive hive'
+alias nmc="nmcli"
