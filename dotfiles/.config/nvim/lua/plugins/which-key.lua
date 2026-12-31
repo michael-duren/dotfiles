@@ -35,7 +35,7 @@ return {
 				{ "<leader>T", group = "theme" },
 				{ "<leader>u", group = "ui" },
 				{ "<leader>y", group = "yaml" },
-				{ "<leader>z", group = "zig" },
+				{ "<leader>Z", group = "zig" },
 				{ "[", group = "prev" },
 				{ "]", group = "next" },
 				{ "g", group = "goto" },

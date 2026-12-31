@@ -14,6 +14,7 @@ opt.expandtab = true
 opt.smartcase = true
 opt.ignorecase = true
 opt.confirm = true
+opt.autoread = true
 opt.termguicolors = true
 opt.background = "dark"
 

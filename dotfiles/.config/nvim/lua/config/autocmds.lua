@@ -1,3 +1,23 @@
+local auto_reload = vim.api.nvim_create_augroup("AutoReload", { clear = true })
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
+	group = auto_reload,
+	callback = function()
+		if vim.fn.getcmdwintype() == "" then
+			vim.cmd("checktime")
+		end
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+	group = auto_reload,
+	callback = function(event)
+		if not vim.bo[event.buf].modified and vim.fn.filereadable(event.file) == 1 then
+			vim.notify("Reloaded: " .. vim.fn.fnamemodify(event.file, ":~:."), vim.log.levels.INFO)
+		end
+	end,
+})
+
 -- set tab size to 2 for json, css, html files
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = {

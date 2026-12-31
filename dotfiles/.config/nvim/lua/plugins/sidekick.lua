@@ -4,11 +4,23 @@ return {
 		vim.lsp.inline_completion.enable(true)
 	end,
 	opts = {
-		-- add any options here
 		cli = {
 			mux = {
-				backend = "zellij",
-				enabled = true,
+				backend = "tmux",
+				enabled = vim.fn.executable("tmux") == 1,
+			},
+			tools = {
+				dayton = {
+					cmd = { "dayton", "opencode" },
+					keys = {
+						submit = {
+							"<c-s>",
+							function(t)
+								t:send("\n")
+							end,
+						},
+					},
+				},
 			},
 		},
 	},
@@ -94,7 +106,13 @@ return {
 			mode = { "n", "x" },
 			desc = "Sidekick Select Prompt",
 		},
-		-- Example of a keybinding to open Claude directly
+		{
+			"<leader>ay",
+			function()
+				require("sidekick.cli").toggle({ name = "dayton", focus = true })
+			end,
+			desc = "Sidekick Toggle Dayton",
+		},
 		{
 			"<leader>ac",
 			function()

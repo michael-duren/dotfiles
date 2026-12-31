@@ -53,6 +53,13 @@ return {
 	priority = 1000,
 	lazy = false,
 	keys = {
+		{
+			"<leader>z",
+			function()
+				Snacks.zen.zoom()
+			end,
+			desc = "Toggle Window Zoom",
+		},
 		-- LazyGit
 		{
 			"<leader>gG",
